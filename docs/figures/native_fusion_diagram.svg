@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">雙窗原生重建與波形融合</title>
+  <desc id="desc">同一混音送到短窗與長窗。各分支以對應的參考遮罩處理自身時頻係數，並用同一窗重建。再把兩組估計用從混音計算的共同權重逐樣本混合。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#214664" stroke-width="1.1"/>
+    </marker>
+    <style>
+      text { font-family: 'DFKai-SB', 'Times New Roman', serif; fill: #173950; }
+      .head { font-weight: 700; font-size: 22px; }
+      .label { font-weight: 700; font-size: 21px; }
+      .detail { font-size: 18px; fill: #374e63; }
+      .latin { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; }
+      .line { stroke: #214664; stroke-width: 2; fill: none; }
+      .tile { fill: #f7fafc; stroke: #214664; stroke-width: 2; rx: 4; }
+      .subtle { fill: #e8f1f7; }
+      .rule { stroke: #69889c; stroke-width: 1.3; }
+    </style>
+  </defs>
+  <rect width="1000" height="330" fill="#fff"/>
+  <text x="35" y="40" class="head">輸入</text>
+  <text x="258" y="40" class="head">各窗獨立分析與重建</text>
+  <text x="739" y="40" class="head">在時間域合成</text>
+  <path class="rule" d="M35 53H195 M258 53H661 M739 53H967"/>
+  <path class="line" marker-end="url(#arrow)" d="M195 150H218V116H249"/>
+  <path class="line" marker-end="url(#arrow)" d="M218 150V229H249"/>
+  <path class="line" marker-end="url(#arrow)" d="M661 116H694V158H730"/>
+  <path class="line" marker-end="url(#arrow)" d="M661 229H694V176H730"/>
+  <path class="line" marker-end="url(#arrow)" stroke-dasharray="5 4" d="M115 189V295H852V222"/>
+  <rect class="tile" x="35" y="112" width="160" height="77"/>
+  <text x="115" y="144" class="label" text-anchor="middle">單聲道混音</text>
+  <text x="115" y="169" class="latin" text-anchor="middle">x[n]</text>
+  <rect class="tile" x="258" y="75" width="403" height="82"/>
+  <rect class="tile" x="258" y="188" width="403" height="82"/>
+  <text x="278" y="108" class="label">短窗</text>
+  <text x="278" y="137" class="detail">STFT → 短窗遮罩 → 短窗 WOLA</text>
+  <text x="642" y="137" class="latin" text-anchor="end">yₛ, A/B</text>
+  <text x="278" y="221" class="label">長窗</text>
+  <text x="278" y="250" class="detail">STFT → 長窗遮罩 → 長窗 WOLA</text>
+  <text x="642" y="250" class="latin" text-anchor="end">yₗ, A/B</text>
+  <rect class="tile subtle" x="739" y="117" width="228" height="97"/>
+  <text x="853" y="150" class="label" text-anchor="middle">共用權重，逐樣本融合</text>
+  <text x="853" y="179" class="latin" text-anchor="middle">λ[n]yₛ + (1 − λ[n])yₗ</text>
+  <text x="853" y="203" class="detail" text-anchor="middle">輸出來源 A、B</text>
+  <rect x="243" y="282" width="394" height="27" fill="#fff"/>
+  <text x="440" y="301" class="detail" text-anchor="middle">混音 spectral flux → 插值與平滑 → λ[n]</text>
+</svg>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看圖理解｜Interactive Audio Lab</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header><div class="shell bar"><a class="brand" href="index.html">Interactive Audio Lab</a><nav aria-label="主要選單"><a href="index.html">實驗首頁</a></nav></div></header>
+<div class="shell motion-shell"><main id="main" tabindex="-1">
+  <div class="page-intro"><h1>看圖理解</h1><p>先看一個關鍵變化，再回到實驗核對音訊。每段約 12 秒，也可以自己逐步切換。</p></div>
+  <nav class="motion-topics" aria-label="動畫主題">
+    <a href="#window">短窗和長窗</a><a href="#mask">二值、軟遮罩與相位</a>
+    <a href="#fusion">兩路分開重建</a><a href="#hpss">HPSS 的兩種方向</a>
+  </nav>
+  <section aria-labelledby="scene-title">
+    <h2 id="scene-title"></h2>
+    <p id="scene-question"></p>
+    <svg id="scene-graphic" viewBox="0 0 640 280" aria-hidden="true"></svg>
+    <div class="motion-controls">
+      <button type="button" id="motion-play" class="primary">▶ 播放動圖</button>
+      <button type="button" id="motion-back">上一步</button>
+      <button type="button" id="motion-next">下一步</button>
+      <span id="motion-step"></span>
+    </div>
+    <progress id="motion-progress" max="100" value="0" aria-label="動畫進度"></progress>
+    <p id="scene-caption" aria-live="polite"></p>
+    <p><a id="scene-lab" href="index.html">到 Lab 試聽</a></p>
+    <noscript><p>開啟 JavaScript 可播放動圖，也可以直接回到上方的實驗首頁。</p></noscript>
+  </section>
+</main></div>
+</body></html>

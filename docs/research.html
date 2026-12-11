@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>雙窗重建研究｜Interactive Audio Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research.css">
+  <script defer src="data/media.js"></script>
+  <script defer src="data/research-data.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="research.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header><div class="shell bar">
+    <a class="brand" href="index.html">Interactive Audio Lab</a>
+    <nav id="top-nav" aria-label="主要選單"><a href="index.html#home">實驗首頁</a><a href="index.html#lab03">原版雙窗實驗</a><a href="motion.html#fusion">看重建動圖</a></nav>
+  </div></header>
+  <div class="shell layout">
+    <nav id="lab-navigation" aria-label="研究頁導覽">
+      <a href="#listen">1　聽同一段音訊</a>
+      <a href="#predict">2　做出預測</a>
+      <a href="#results">3　對照量測</a>
+    </nav>
+    <main id="main">
+      <div class="page-intro">
+        <h1>雙窗重建研究</h1>
+        <p>原來的適應式雙窗把融合後的遮罩套回短窗。這一頁把短窗與長窗各自重建，再檢查波形融合能否比固定長窗留下更多目標聲、減少另一軌的殘留。</p>
+      </div>
+      <p class="research-note"><strong>已知參考的控制實驗。</strong>兩路遮罩都用乾淨參考計算，僅融合權重從混音估計。每段音軌都來自 MATLAB 的同一筆混音，播放增益一致。</p>
+      <section id="listen">
+        <h2>1　先聽諧波與短促殘留</h2>
+        <p>用 A/B 在同一時刻切換，聽約 1.2 秒的短促敲擊會不會漏進來源 A，再切到來源 B，確認敲擊本身是否保留下來。</p>
+        <fieldset class="source-control">
+          <legend>目標來源</legend>
+          <label><input type="radio" name="source" value="A" checked> A · 諧波</label>
+          <label><input type="radio" name="source" value="B"> B · 掃頻與敲擊</label>
+        </fieldset>
+        <div id="research-player"></div>
+      </section>
+      <section id="predict" class="prediction">
+        <h2>2　猜哪個重建方法的雙軌平均 SI-SDR 最高</h2>
+        <p>可以重選，改變答案後再揭曉。揭曉會在播放器標出兩個候選方法，也會顯示其他對照方式。</p>
+        <fieldset class="source-control"><legend>我的預測</legend>
+          <label><input type="radio" name="answer" value="first"> 版本一</label>
+          <label><input type="radio" name="answer" value="second"> 版本二</label>
+        </fieldset>
+        <button id="reveal" type="button" disabled>揭曉與查看量測</button>
+        <p id="feedback" role="status"></p>
+      </section>
+      <section id="results">
+        <h2>3　對照量測</h2>
+        <p id="awaiting">選一個版本並揭曉，即可查看各來源的分數與解讀。</p>
+        <div id="evidence" hidden>
+          <p id="summary"></p>
+          <div class="research-table"><table>
+            <caption>部分重疊案例，A 與 B 等權平均</caption>
+            <thead><tr><th scope="col">方法</th><th scope="col">A（dB）</th><th scope="col">B（dB）</th><th scope="col">平均（dB）</th></tr></thead>
+            <tbody id="scores"></tbody>
+          </table></div>
+          <p>表中分數越高，代表估計與各自參考越吻合。播放時可把片段切回相同時間，核對差異主要出現在持續音、掃頻，還是交疊的短促打擊。</p>
+          <figure class="research-diagram">
+            <img src="figures/native_fusion_diagram.svg" alt="短窗、長窗各自完成重建，再用共用的混音權重融合波形。">
+            <figcaption>波形融合讓各窗的遮罩、係數和合成維持對應。</figcaption>
+          </figure>
+          <p><a href="data/research_metrics.csv">查看 MATLAB 逐來源量測 CSV</a></p>
+        </div>
+      </section>
+      <noscript><p>可在 audio/research 資料夾直接開啟 WAV。</p></noscript>
+    </main>
+  </div>
+  <footer class="shell footer"><a href="index.html">返回四個聆聽實驗</a><span>時頻分析與小波轉換</span></footer>
+</body>
+</html>
