@@ -75,10 +75,10 @@
   function drawMask(step,t) {
     if(step===2){
       return text(47,39,"相位是箭頭的方向","label")+
-        line(90,205,223,86,blue,4,true)+line(90,205,225,246,rust,4,true)+
-        line(90,205,330,120,"#21384f",5,true)+text(198,73,"原 A")+text(223,268,"原 B")+
-        text(330,103,"混音方向")+
-        line(372,205,508,156,blue,5,true)+line(372,205,429,184,rust,5,true)+
+        line(90,205,210,106,blue,4,true)+line(90,205,213,244,rust,4,true)+
+        line(90,205,333,145,"#21384f",5,true)+text(191,91,"原 A")+text(213,270,"原 B")+
+        text(305,126,"混音方向")+
+        line(372,205,505.65,172,blue,5,true)+line(372,205,429.28,190.86,rust,5,true)+
         text(490,231,"兩個估計沿同一方向","small","middle")+dot(90,205,blue)+dot(372,205,blue);
     }
     const share = step ? 1-.3*t : 1;

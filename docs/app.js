@@ -10,7 +10,8 @@
   const report=(label,page)=>link(window.LAB_PUBLIC?"查閱網站理論":label,pdf(page));
   const researchHref=document.body.dataset.researchHref;
   const motionLinks=[["mask","看一格如何分給兩軌"],["window","看短窗與長窗的差異"],["fusion","看重建路徑怎麼換"],["hpss","看水平與垂直中值"]];
-  const motion=([topic,label])=>link(label,"motion.html#"+topic);
+  const motionHref=document.body.dataset.motionHref;
+  const motion=([topic,label])=>link(label,motionHref+"#"+topic);
   const db=n=>n.toFixed(1)+" dB";
   const titles=["二值或軟遮罩","短窗或長窗","適應式雙窗融合","只用混音的 HPSS"];
   const pages=["第 2 章，頁 7–10","第 1、3 章，頁 6、11–12","第 4 章，頁 13–16","第 6 章，頁 20–22"];
@@ -59,7 +60,7 @@
   }
   nav(document.querySelector("#top-nav"),[["首頁","home"],["失效案例","failure"],["公式與文獻","reference"],["重現方式","about"]]);
   if(researchHref)document.querySelector("#top-nav").append(link("雙窗研究",researchHref));
-  document.querySelector("#top-nav").append(link("看圖理解","motion.html"));
+  if(motionHref)document.querySelector("#top-nav").append(link("看圖理解",motionHref));
   nav(document.querySelector("#lab-navigation"),labs.map((lab,i)=>["Lab 0"+(i+1)+"　"+titles[i],lab.id]));
 
   function diagram(file,alt,caption) {
@@ -111,7 +112,7 @@
         e("h2","時頻分析與聲源分離"),
         para("挑一個實驗，試聽同一時刻的兩條音軌。完成判斷後，用頻譜與量測解釋你聽到的差異。"),
         el("div",{class:"hero-actions"},el("a",{href:"#lab01",class:"primary"},icon("play"),e("span","開始 Lab 01")),
-          link("先看一段動畫","motion.html"),report("閱讀 Tutorial",2))),
+          ...(motionHref?[link("先看一段動畫",motionHref)]:[]),report("閱讀 Tutorial",2))),
       el("figure",{class:"hero-figure"},
         e("img","",{src:"figures/v2_roadmap.png",alt:"混音波形經時頻表示與遮罩分配，重建為兩條音軌。"}),
         e("figcaption","部分重疊案例的混音、時頻圖、遮罩與重建波形"))));
@@ -149,7 +150,7 @@
     player.setMarkers(markers[index]);
     start.append(player.node);
     main.append(pageIntro("Lab 0"+(index+1)+"　"+titles[index],activity.goal),
-      el("p",{class:"motion-primer"},motion(motionLinks[index])),
+      ...(motionHref?[el("p",{class:"motion-primer"},motion(motionLinks[index]))]:[]),
       stageLinks(lab.id),start);
     const form=e("form","",{class:"quiz-form"});
     const group=e("fieldset");group.append(e("legend",activity.question));
